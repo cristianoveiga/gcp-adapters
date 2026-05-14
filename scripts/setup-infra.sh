@@ -29,9 +29,10 @@ PROJECT_ID="${2:?Usage: $0 <infra-id> <project-id> [region] [vpc-cidr]}"
 REGION="${3:-us-central1}"
 VPC_CIDR="${4:-10.0.0.0/24}"
 
-HYPERSHIFT_BIN="${HYPERSHIFT_BINARY:-/Users/ckandaga/gcp-hcp/repos/ck-hypershift/bin/hypershift}"
+HYPERSHIFT_BIN="${HYPERSHIFT_BINARY:-$(command -v hypershift 2>/dev/null || echo '')}"
 if [[ -z "$HYPERSHIFT_BIN" ]]; then
-  echo "ERROR: hypershift CLI not found. Install it or set HYPERSHIFT_BINARY."
+  echo "ERROR: 'hypershift' binary not found in PATH."
+  echo "Set HYPERSHIFT_BINARY=/path/to/hypershift or add it to your PATH."
   exit 1
 fi
 
